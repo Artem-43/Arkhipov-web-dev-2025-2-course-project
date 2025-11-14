@@ -33,14 +33,6 @@
             <div class="d-flex gap-2">
                 <button type="submit" class="btn btn-primary">Сохранить изменения</button>
                 <a href="{{ url_for('users.profile') }}" class="btn btn-secondary">Отмена</a>
-                
-                {% if review.user_id == current_user.id %}
-                <a href="{{ url_for('review.delete_review', review_id=review.id) }}" 
-                   class="btn btn-danger ms-auto" 
-                   onclick="return confirm('Вы уверены, что хотите удалить эту рецензию?')">
-                   Удалить
-                </a>
-                {% endif %}
             </div>
         </form>
     </div>
