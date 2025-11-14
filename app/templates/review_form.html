@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Рецензия{% endblock %}
+
+{% block content %}
+<h3>{{ title }}</h3>
+
+<form method="POST">
+    <div class="mb-3">
+        <label class="form-label">Оценка (1–10)</label>
+        <input type="number" name="rating" min="1" max="10" class="form-control" value="{{ review.rating if review else '' }}" required>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Текст рецензии</label>
+        <textarea name="text" class="form-control" rows="5" required>{{ review.text if review else '' }}</textarea>
+    </div>
+
+    <button class="btn btn-success">Сохранить</button>
+</form>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}{{ book.title }}{% endblock %}
+
+{% block content %}
+<h2>{{ book.title }}</h2>
+<p><strong>Автор:</strong> {{ book.author }}</p>
+<p>{{ book.description }}</p>
+
+{% set user_review = None %}
+{% set other_reviews = [] %}
+
+{% for r in reviews %}
+    {% if current_user.is_authenticated and r.user_id == current_user.id %}
+        {% set user_review = r %}
+    {% else %}
+        {% if other_reviews.append(r) %}{% endif %}
+    {% endif %}
+{% endfor %}
+
+{% if current_user.is_authenticated and not user_review %}
+    <a class="btn btn-primary mb-4" href="{{ url_for('review.create_review', book_id=book.id) }}">
+        Написать рецензию
+    </a>
+{% endif %}
+
+<hr>
+
+{% if user_review %}
+<h4>Ваша рецензия:</h4>
+<div class="card mb-3 border-primary">
+  <div class="card-body">
+    <h5 class="card-title">Оценка: {{ user_review.rating }}/10</h5>
+    <p>{{ user_review.text }}</p>
+  </div>
+</div>
+{% endif %}
+
+<h4>Рецензии других пользователей:</h4>
+
+{% if other_reviews %}
+    {% for r in other_reviews %}
+        <div class="card mb-3">
+          <div class="card-body">
+            <h5 class="card-title">Оценка: {{ r.rating }}/10</h5>
+            <p>{{ r.text }}</p>
+            <p class="text-muted">Автор: {{ r.user.username }}</p>
+          </div>
+        </div>
+    {% endfor %}
+{% else %}
+    <p>Пока нет рецензий.</p>
+{% endif %}
+
+{% endblock %}

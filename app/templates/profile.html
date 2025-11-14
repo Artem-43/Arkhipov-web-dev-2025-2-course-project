@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Профиль{% endblock %}
+
+{% block content %}
+<h3>Ваши рецензии</h3>
+
+{% if reviews %}
+    {% for review in reviews %}
+    <div class="card mb-3">
+        <div class="card-body">
+            <h5 class="card-title">{{ review.book.title }} — {{ review.rating }}/10</h5>
+            <p class="card-text">{{ review.text[:200] }}{% if review.text|length > 200 %}...{% endif %}</p>
+
+            <a href="{{ url_for('review.edit_review', review_id=review.id) }}" class="btn btn-warning btn-sm">Редактировать</a>
+            <a href="{{ url_for('review.delete_review', review_id=review.id) }}" class="btn btn-danger btn-sm" onclick="return confirm('Вы уверены, что хотите удалить эту рецензию?')">Удалить</a>
+        </div>
+    </div>
+    {% endfor %}
+{% else %}
+    <p>У вас пока нет рецензий.</p>
+{% endif %}
+
+{% if current_user.is_authenticated and current_user.role.name == 'admin' %}
+<hr>
+<h3>Все рецензии (администратор)</h3>
+
+{% if all_reviews %}
+    {% for review in all_reviews %}
+    <div class="card mb-3">
+        <div class="card-body">
+            <h5 class="card-title">
+                {{ review.book.title }} — {{ review.rating }}/10
+                <small class="text-muted">(от: {{ review.user.username }})</small>
+            </h5>
+            <p class="card-text">{{ review.text[:200] }}{% if review.text|length > 200 %}...{% endif %}</p>
+            
+            <div class="btn-group" role="group">
+                <a href="{{ url_for('review.edit_review', review_id=review.id) }}" class="btn btn-warning btn-sm">Редактировать</a>
+                <a href="{{ url_for('review.delete_review', review_id=review.id) }}" class="btn btn-danger btn-sm" onclick="return confirm('Вы уверены, что хотите удалить эту рецензию?')">Удалить</a>
+                <span class="btn btn-outline-secondary btn-sm disabled">
+                    Автор: {{ review.user.username }}
+                </span>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+{% else %}
+    <p>Пока нет рецензий от пользователей.</p>
+{% endif %}
+{% endif %}
+
+{% endblock %}
